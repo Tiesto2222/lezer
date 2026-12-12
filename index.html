@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Lézerbontó MR – Quest 3 mixed reality</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: radial-gradient(circle at 50% 30%, #1b2633, #05070a 70%); color: #e8f1ff; font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+    canvas { display: block; }
+    #overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; z-index: 10; }
+    .card { max-width: 620px; width: 100%; background: rgba(8, 16, 26, 0.88); border: 1px solid #2c5f7a; border-radius: 18px; padding: 28px; box-shadow: 0 0 40px rgba(40, 200, 255, 0.15); }
+    h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: 1px; color: #5fe3ff; }
+    .sub { margin: 0 0 18px; color: #9fb4c8; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+    button { font-size: 17px; font-weight: 600; padding: 14px 20px; border-radius: 12px; border: none; cursor: pointer; }
+    #btn-ar { background: linear-gradient(135deg, #18c8ff, #ff4fa0); color: #fff; }
+    #btn-ar:disabled { background: #3a4552; color: #8b97a3; cursor: not-allowed; }
+    #btn-desktop { background: #1d2a38; color: #cfe6ff; border: 1px solid #3c5870; }
+    #status { min-height: 22px; color: #ffd27a; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+    td { padding: 5px 6px; border-top: 1px solid #1f3344; vertical-align: top; }
+    td:first-child { color: #5fe3ff; white-space: nowrap; font-weight: 600; }
+    #crosshair { position: fixed; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 2px solid rgba(95, 227, 255, 0.85); border-radius: 50%; pointer-events: none; display: none; z-index: 5; }
+    #crosshair::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: #5fe3ff; border-radius: 50%; }
+    #desk-hud { position: fixed; left: 14px; top: 14px; background: rgba(5, 15, 25, 0.75); border: 1px solid #2c5f7a; border-radius: 10px; padding: 10px 14px; font-size: 14px; line-height: 1.55; display: none; z-index: 5; white-space: pre; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="overlay">
+    <div class="card">
+      <h1>LÉZERBONTÓ MR</h1>
+      <p class="sub">Mixed reality játék Meta Quest 3-ra: lőj lyukat a saját szobád falába, és nézz ki rajta az űrbe.</p>
+      <div class="btns">
+        <button id="btn-ar" disabled>Mixed Reality indítása</button>
+        <button id="btn-desktop">Asztali előnézet</button>
+      </div>
+      <div id="status">WebXR ellenőrzése…</div>
+      <table>
+        <tr><td>Ravasz</td><td>Lézerlövés (nyomva tartva sorozat)</td></tr>
+        <tr><td>Markolat (grip)</td><td>Töltött lövés: tartsd nyomva, majd engedd el – nagy robbanás</td></tr>
+        <tr><td>A / X gomb</td><td>Virtuális fal elhelyezése magad elé (ha nincs felismert fal)</td></tr>
+        <tr><td>B / Y gomb</td><td>Minden fal helyreállítása, új kör</td></tr>
+        <tr><td>Asztali gépen</td><td>Kattints a képre → egér: nézés, bal klikk: lövés, jobb klikk nyomva/elengedve: töltött lövés, WASD: mozgás, R: újrakezdés</td></tr>
+      </table>
+    </div>
+  </div>
+  <div id="crosshair"></div>
+  <div id="desk-hud"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
