@@ -22,14 +22,37 @@ export const dotTexture = () => canvasTexture(64, 64, (g) => {
   g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
 });
 
-export const dustTexture = () => canvasTexture(128, 128, (g) => {
-  for (let i = 0; i < 14; i++) {
-    const x = 64 + gauss() * 28, y = 64 + gauss() * 28, r = 18 + Math.random() * 30;
+function blobs(g, n, spread, rMin, rMax, alpha) {
+  for (let i = 0; i < n; i++) {
+    const x = 64 + gauss() * spread, y = 64 + gauss() * spread, r = rMin + Math.random() * (rMax - rMin);
     const gr = g.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, 'rgba(255,255,255,0.35)');
+    gr.addColorStop(0, `rgba(255,255,255,${alpha})`);
     gr.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
   }
+}
+
+export const dustTexture = () => canvasTexture(128, 128, (g) => blobs(g, 14, 28, 18, 48, 0.35));
+
+export const smokeTexture = () => canvasTexture(128, 128, (g) => {
+  blobs(g, 22, 22, 14, 40, 0.3);
+  g.globalCompositeOperation = 'destination-in';
+  const gr = g.createRadialGradient(64, 64, 20, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+});
+
+export const fireTexture = () => canvasTexture(128, 128, (g) => {
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 60);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(0.35, 'rgba(255,255,255,0.7)');
+  gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  blobs(g, 16, 16, 8, 26, 0.45);
+  g.globalCompositeOperation = 'destination-in';
+  const m = g.createRadialGradient(64, 64, 10, 64, 64, 64);
+  m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = m; g.fillRect(0, 0, 128, 128);
 });
 
 export const glowTexture = () => canvasTexture(256, 256, (g) => {
@@ -47,12 +70,6 @@ export const plasterTexture = () => canvasTexture(512, 512, (g, w, h) => {
     const l = 75 + Math.random() * 16;
     g.fillStyle = `hsla(38, 12%, ${l}%, ${0.15 + Math.random() * 0.25})`;
     g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2);
-  }
-  for (let i = 0; i < 10; i++) {
-    const x = Math.random() * w, y = Math.random() * h, r = 40 + Math.random() * 90;
-    const gr = g.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, 'rgba(150,140,120,0.06)'); gr.addColorStop(1, 'rgba(150,140,120,0)');
-    g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
   }
 }, { repeat: true });
 
@@ -84,10 +101,6 @@ export const panelTexture = () => canvasTexture(512, 512, (g, w, h) => {
   g.strokeStyle = '#2a3038'; g.lineWidth = 6;
   g.strokeRect(3, 3, w - 6, h - 6);
   g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
-  g.fillStyle = '#7d8896';
-  for (const [x, y] of [[20, 20], [w - 20, 20], [20, h - 20], [w - 20, h - 20], [20, h / 2 - 16], [w - 20, h / 2 - 16]]) {
-    g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill();
-  }
   g.fillStyle = 'rgba(60,220,255,0.85)'; g.fillRect(60, h / 2 + 30, w - 120, 6);
 }, { repeat: true });
 
